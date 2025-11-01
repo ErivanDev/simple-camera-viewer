@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Visualizar OBS Virtual Camera</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #222;
+    height: 100vh;
+    margin: 0;
+  }
+  video {
+    width: 80%;
+    max-width: 900px;
+    border-radius: 16px;
+    box-shadow: 0 0 20px #000;
+    background: #000;
+  }
+</style>
+</head>
+<body>
+  <video id="preview" autoplay playsinline></video>
+
+  <script>
+    async function start() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true, // pede acesso à webcam
+          audio: false
+        });
+        document.getElementById('preview').srcObject = stream;
+      } catch (err) {
+        alert("Erro ao acessar câmera: " + err.message);
+        console.error(err);
+      }
+    }
+    start();
+  </script>
+</body>
+</html>
